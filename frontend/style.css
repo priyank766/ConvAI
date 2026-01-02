@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+body {
+    background-color: #0a0a0a;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Header / Top Section */
+.brand-name {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.top-switch {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+}
+
+/* Orb Container */
+.orb-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orb {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+            rgba(0, 140, 255, 0.6) 0%,
+            rgba(0, 80, 200, 0.4) 40%,
+            rgba(0, 20, 100, 0.2) 70%,
+            rgba(0, 0, 0, 0) 100%);
+    box-shadow:
+        0 0 60px rgba(0, 100, 255, 0.3),
+        inset 0 0 40px rgba(0, 150, 255, 0.2);
+    filter: blur(5px);
+    animation: pulse 6s ease-in-out infinite;
+}
+
+.orb-inner {
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%,
+            rgba(50, 180, 255, 0.8) 0%,
+            rgba(0, 100, 255, 0.5) 50%,
+            transparent 100%);
+    filter: blur(15px);
+    opacity: 0.8;
+    animation: inner-pulse 4s ease-in-out infinite alternate;
+}
+
+/* Controls Overlay */
+.controls-overlay {
+    position: absolute;
+    bottom: -60px;
+    /* Position below the orb */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.pill-button {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.pill-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.pill-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pill-button.active {
+    background: rgba(255, 59, 48, 0.2);
+    border-color: rgba(255, 59, 48, 0.5);
+    color: #ff3b30;
+}
+
+.icon-wave {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>') no-repeat center;
+    background-size: contain;
+}
+
+.lang-select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.lang-select:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.flag-icon {
+    font-size: 1.1rem;
+}
+
+/* Footer */
+.footer-text {
+    position: absolute;
+    bottom: 30px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.footer-text a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    transition: color 0.2s;
+}
+
+.footer-text a:hover {
+    color: white;
+    border-bottom-color: white;
+}
+
+/* Animations */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+@keyframes inner-pulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 0.9;
+    }
+}
+
+.orb.active {
+    animation: pulse 1s ease-in-out infinite;
+    background: radial-gradient(circle at 50% 50%,
+            rgba(0, 255, 178, 0.8) 0%,
+            rgba(0, 200, 255, 0.6) 30%,
+            rgba(0, 100, 200, 0.4) 60%,
+            rgba(0, 0, 0, 0) 80%);
+}

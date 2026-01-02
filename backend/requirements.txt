@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+elevenlabs[pyaudio]
+elevenlabs
+python-dotenv
+Jinja2
+aiofiles
